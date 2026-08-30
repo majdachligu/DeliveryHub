@@ -14,7 +14,7 @@ class StoreShipmentRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'tracking_number' => 'required|unique:shipments,tracking_number,' . ($this->shipment->id ?? null),
+            'tracking_number' => 'required|string|max:255|unique:shipments,tracking_number',
 
             'sender_name' => 'required|string|max:255',
             'sender_phone' => 'required|string|max:20',
@@ -28,6 +28,8 @@ class StoreShipmentRequest extends FormRequest
             'price' => 'required|numeric|min:0',
 
             'status' => 'required|in:pending,assigned,in_transit,delivered,cancelled',
+
+            'assigned_to' => 'nullable|exists:users,id',
         ];
     }
 }

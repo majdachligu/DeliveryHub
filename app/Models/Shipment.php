@@ -18,10 +18,16 @@ class Shipment extends Model
         'price',
         'status',
         'created_by',
+        'assigned_to',
     ];
 
     public function creator(): BelongsTo
     {
         return $this->belongsTo(User::class, 'created_by');
+    }
+
+    public function driver(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'assigned_to');
     }
 }
